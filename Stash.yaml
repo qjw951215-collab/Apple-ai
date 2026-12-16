@@ -1,0 +1,7 @@
+rule-providers:
+  AppleAI:
+    behavior: classical
+    url: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/AppleIntelligence.yaml
+    interval: 86400
+rules:
+  - RULE-SET,AppleAI,AI
