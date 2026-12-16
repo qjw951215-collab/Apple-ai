@@ -1,0 +1,9 @@
+name: Apple Intelligence & OpenAI
+desc: 使用 AI 策略组，每天刷新规则集
+rule-providers:
+  AppleAI:
+    behavior: classical
+    url: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/AppleIntelligence.yaml
+    interval: 86400
+rules:
+  - RULE-SET,AppleAI,AI
