@@ -1,9 +1,11 @@
 name: Apple Intelligence & OpenAI
-desc: 使用 AI 策略组，每天刷新规则集
+desc: 基础 Siri、听写和 Apple 搜索直连，其余规则使用 AI 策略组，每天刷新规则集
 rule-providers:
   AppleAI:
     behavior: classical
     url: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/AppleIntelligence.yaml
     interval: 86400
 rules:
+  - DOMAIN,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
   - RULE-SET,AppleAI,AI

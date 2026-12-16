@@ -4,4 +4,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/AppleIntelligence.yaml
     interval: 86400
 rules:
+  - DOMAIN,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
   - RULE-SET,AppleAI,AI

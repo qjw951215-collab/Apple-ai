@@ -37,8 +37,6 @@ jobs:
           apple = hosts("https://support.apple.com/en-us/101555", "apple-relay.apple.com")
           openai = hosts("https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps", "*.oaistatic.com")
           rules = """
-          DOMAIN,guzzoni.apple.com
-          DOMAIN-SUFFIX,smoot.apple.com
           DOMAIN,apple-relay.cloudflare.com
           DOMAIN,apple-relay.fastly-edge.com
           DOMAIN,apple-relay.apple.com
@@ -74,6 +72,8 @@ jobs:
                                           "oaiusercontent.com", "oaistatsig.com", "openaimerge.com"])]:
               for host in sorted(source):
                   name = host.removeprefix("*.")
+                  if matches(name, ["guzzoni.apple.com", "smoot.apple.com"]):
+                      continue
                   wildcard = name != host
                   if matches(name, [r.split(",")[1] for r in rules if r.startswith("DOMAIN-SUFFIX,")]):
                       continue
