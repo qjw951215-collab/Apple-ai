@@ -84,21 +84,10 @@ jobs:
                       continue
                   rules.append(("DOMAIN-SUFFIX," if wildcard else "DOMAIN,") + name)
           Path("AppleIntelligence.yaml").write_text("payload:\n" + "".join("  - " + r + "\n" for r in rules))
-          node = "🇺🇸 美国01-[中继]"
-          module = [
-              "#!name=Apple Intelligence & OpenAI",
-              "#!desc=Siri、Apple 搜索与 AI 统一使用美国01中继",
-              "",
-              "[Rule]",
-              f"DOMAIN,guzzoni.apple.com,{node}",
-              f"DOMAIN-SUFFIX,smoot.apple.com,{node}",
-          ]
-          module.extend(f"{rule},{node}" for rule in rules)
-          Path("AppleAI.sgmodule").write_text("\n".join(module) + "\n", encoding="utf-8")
           PY
       - name: Publish changes
         run: |
-          git add AppleIntelligence.yaml AppleAI.sgmodule
+          git add AppleIntelligence.yaml
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
