@@ -1,7 +1,6 @@
 name: Siri 与 GPT 扩展（统一出口）
 desc: Siri、听写、Apple 搜索、云端 AI 和 ChatGPT 使用 AI 策略组，其他服务沿用原配置
 category: AI 分流
-icon: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/assets/siri-ai.png
 rule-providers:
   SiriAICloud:
     behavior: classical
