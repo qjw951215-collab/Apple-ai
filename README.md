@@ -53,3 +53,13 @@ rules:
 GitHub Actions 计划每天北京时间 04:17 检查 Apple 和 OpenAI 官方网络文档，实际运行可能延迟。工作流保留 26 条固定 AI 规则，合并指定域名范围内的新增条目，额外的第三方域名仅列入运行摘要。动态条目随来源变化。抓取失败时保留上一版。
 
 有变化时发布 `AppleIntelligence.yaml`。永久增删固定规则请修改工作流中的 `rules` 列表。公开仓库连续 60 天无活动时，GitHub 可能停用定时任务，维护者可在 **Actions → Update Stash** 重新启用或手动运行。
+
+## 可选覆写 · Siri 和 ChatGPT 统一出口
+
+如果普通 Apple 服务直连后 Siri 或 ChatGPT 扩展报错，可停用原版 AppleAI 覆写，再单独导入以下版本。两版只启用一个。
+
+~~~
+https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.stoverride
+~~~
+
+将 AI 组指定到可用节点。让本覆写的规则优先于通用 Apple 规则。语音、听写、部分 Spotlight 和 Safari 搜索也会使用 AI 出口。普通 iCloud 与 App Store 流量沿用主配置。检查连接记录中 guzzoni.apple.com、seed.siri.apple.com 和 apple-relay.apple.com 的实际出口。该版本复用每日更新的云端规则集，覆写本身需在客户端刷新。若效果不佳，停用本版并恢复原覆写及原策略选择。
