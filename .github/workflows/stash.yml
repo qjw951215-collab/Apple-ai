@@ -2,7 +2,7 @@ name: Update Stash
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/stash.yml']
+    paths: ['.github/workflows/stash.yml', 'SiriAI-base.list']
   schedule:
     - cron: '17 20 * * *'
   workflow_dispatch:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Collect official domains
         shell: bash
         run: |
@@ -84,10 +84,28 @@ jobs:
                       continue
                   rules.append(("DOMAIN-SUFFIX," if wildcard else "DOMAIN,") + name)
           Path("AppleIntelligence.yaml").write_text("payload:\n" + "".join("  - " + r + "\n" for r in rules))
+          from datetime import datetime, timezone
+          from hashlib import sha256
+          siri = Path("SiriAI-base.list").read_text().splitlines()
+          if not siri or not all(re.fullmatch(r"DOMAIN(?:-SUFFIX)?,[a-z0-9.-]+", r) for r in siri):
+              raise ValueError("Invalid Siri rules")
+          combined = list(dict.fromkeys(siri + rules))
+          if not {"DOMAIN,guzzoni.apple.com", "DOMAIN,apple-relay.apple.com",
+                  "DOMAIN-SUFFIX,chatgpt.com"}.issubset(combined):
+              raise ValueError("Missing core routes")
+          Path("SiriAI.yaml").write_text("payload:\n" + "".join("  - " + r + "\n" for r in combined))
+          month = datetime.now(timezone.utc).strftime("%Y-%m")
+          report = [f"# {month} UTC · Apple 与 OpenAI 来源校验", "",
+                    "本月最近一次成功检查的域名数量及排序后 SHA-256 摘要。", ""]
+          for label, items in [("Apple", apple), ("OpenAI", openai), ("SiriAI.yaml", combined)]:
+              digest = sha256("\n".join(sorted(items)).encode()).hexdigest()
+              report.append(f"- {label} · {len(items)} · `{digest}`")
+          Path("source-check.md").write_text("\n".join(report) + "\n")
+          print("\n".join(report))
           PY
       - name: Publish changes
         run: |
-          git add AppleIntelligence.yaml
+          git add AppleIntelligence.yaml SiriAI.yaml source-check.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
