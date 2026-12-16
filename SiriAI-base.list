@@ -6,3 +6,4 @@ DOMAIN,api-siri-prod.apple.com
 DOMAIN,apple-relay.mask.apple-dns.net
 DOMAIN,apple-relay.akamaized.net
 DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN,gspe1-ssl.ls.apple.com

@@ -63,3 +63,5 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.stoverri
 ~~~
 
 将 AI 组指定到可用节点。让本覆写的规则优先于通用 Apple 规则。语音、听写、部分 Spotlight 和 Safari 搜索也会使用 AI 出口。普通 iCloud 与 App Store 流量沿用主配置。检查连接记录中 guzzoni.apple.com、seed.siri.apple.com 和 apple-relay.apple.com 的实际出口。旧版用户请一次性刷新 SiriAI.stoverride，确认远程地址以 SiriAI.yaml 结尾。此后 Stash 按 24 小时间隔刷新整份规则。工作流将 SiriAI-base.list 和云端规则合并到 SiriAI.yaml，抓取或校验失败时不发布。固定规则不会随官方文档自动删除。新增第三方域名仍需审核。参见[每月来源校验记录](source-check.md)。若效果不佳，停用本版并恢复原覆写及原策略选择。
+
+统一出口版还将 `gspe1-ssl.ls.apple.com` 交给 AI 组。这项地区判断请求可能影响其他 Apple 服务。排查时请在连接记录中确认它和 `apple-relay.apple.com` 实际走了 AI 出口。
