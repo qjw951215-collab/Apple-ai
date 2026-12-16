@@ -5,7 +5,7 @@
 | 应用 | Siri 基础语音、听写和 Apple 搜索 | Apple Intelligence 云端请求与 OpenAI |
 | --- | --- | --- |
 | Stash | 直连 | `AI` 策略组 |
-| Shadowrocket（小火箭） | 直连 | `🇺🇸 美国01-[中继]` 节点 |
+| Shadowrocket（小火箭） | `🇺🇸 美国01-[中继]` 节点 | `🇺🇸 美国01-[中继]` 节点 |
 
 ## Stash · 远程覆写
 
@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/AppleAI.sgmodul
 
 分别询问 Siri 天气、打开 ChatGPT，然后在应用的连接记录中查找实际出现的域名。
 
-- `guzzoni.apple.com` 和 `*.smoot.apple.com` 应显示 `DIRECT`。
+- `guzzoni.apple.com` 和 `*.smoot.apple.com` 在 Stash 中应显示 `DIRECT`，在 Shadowrocket 中应走 `🇺🇸 美国01-[中继]`。
 - `chatgpt.com` 和 `apple-relay.apple.com` 应使用上表中的策略组或节点。
 
 如果结果不符，请检查当前配置、覆写或模块的启用状态，以及是否有更早匹配的规则。部分验证和支付域名由多个网站共用，其他网站访问这些域名时也会使用相同的 AI 路由。

@@ -87,11 +87,11 @@ jobs:
           node = "🇺🇸 美国01-[中继]"
           module = [
               "#!name=Apple Intelligence & OpenAI",
-              "#!desc=Siri 基础服务和 Apple 搜索直连，AI 使用美国01中继",
+              "#!desc=Siri、Apple 搜索与 AI 统一使用美国01中继",
               "",
               "[Rule]",
-              "DOMAIN,guzzoni.apple.com,DIRECT",
-              "DOMAIN-SUFFIX,smoot.apple.com,DIRECT",
+              f"DOMAIN,guzzoni.apple.com,{node}",
+              f"DOMAIN-SUFFIX,smoot.apple.com,{node}",
           ]
           module.extend(f"{rule},{node}" for rule in rules)
           Path("AppleAI.sgmodule").write_text("\n".join(module) + "\n", encoding="utf-8")

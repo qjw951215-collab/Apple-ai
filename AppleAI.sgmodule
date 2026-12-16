@@ -1,9 +1,9 @@
 #!name=Apple Intelligence & OpenAI
-#!desc=Siri 基础服务和 Apple 搜索直连，AI 使用美国01中继
+#!desc=Siri、Apple 搜索与 AI 统一使用美国01中继
 
 [Rule]
-DOMAIN,guzzoni.apple.com,DIRECT
-DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+DOMAIN,guzzoni.apple.com,🇺🇸 美国01-[中继]
+DOMAIN-SUFFIX,smoot.apple.com,🇺🇸 美国01-[中继]
 DOMAIN,apple-relay.cloudflare.com,🇺🇸 美国01-[中继]
 DOMAIN,apple-relay.fastly-edge.com,🇺🇸 美国01-[中继]
 DOMAIN,apple-relay.apple.com,🇺🇸 美国01-[中继]
