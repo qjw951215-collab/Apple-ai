@@ -1,4 +1,9 @@
-# Stash · AI 与 Apple 双策略组分流
+# Stash Apple Intelligence / Siri / ChatGPT 分流规则
+
+Stash overrides for Apple Intelligence, Siri and ChatGPT, with separate AI and Apple routing groups.
+
+**快速入口 / Quick links：** [统一出口](SiriAI.stoverride) · [基础版](AppleAI.stoverride) · [Shadowrocket 对应版](https://github.com/qjw951215-collab/Shadowrocket-AI)
+
 
 在主配置中保留名为 `AI` 和 `Apple` 的两个策略组，分别选择节点。覆写只引用这两个组，不添加节点。**两种覆写只启用一种。**
 
@@ -42,3 +47,10 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/AppleAI.stoverr
 Stash 每 24 小时刷新 AI 规则集。[工作流](.github/workflows/stash.yml) 计划每天北京时间 04:17 检查 Apple 和 OpenAI 官方文档，合并允许范围内的新域名，去除后缀已覆盖的规则。基础版使用 [AppleIntelligence.yaml](AppleIntelligence.yaml)，统一出口版再合并 [SiriAI-base.list](SiriAI-base.list) 生成 [SiriAI.yaml](SiriAI.yaml)。抓取或校验失败时保留上一版。
 
 [运行记录](https://github.com/qjw951215-collab/Apple-ai/actions/workflows/stash.yml) · [来源校验](source-check.md)
+
+
+## 支持与反馈 / Support
+
+如果项目对你有帮助，欢迎在仓库右上角点击 ⭐ Star，方便之后找到更新。If this project helps, consider starring it. [反馈问题 / Issues](https://github.com/qjw951215-collab/Apple-ai/issues) 时请不要附上账号、密码或私有订阅地址。
+
+**相关项目 / Related projects：** [Shadowrocket-AI](https://github.com/qjw951215-collab/Shadowrocket-AI) · [Shadowrocket-Stash-AdBlock](https://github.com/qjw951215-collab/Shadowrocket-Stash-AdBlock) · [Stash-Cards](https://github.com/qjw951215-collab/Stash-Cards)
