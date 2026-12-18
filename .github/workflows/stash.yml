@@ -11,6 +11,7 @@ permissions:
 concurrency: stash-update
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -20,6 +21,8 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import re
+          from datetime import datetime, timezone
+          from hashlib import sha256
           from pathlib import Path
           from urllib.request import Request, urlopen
 
@@ -30,7 +33,7 @@ jobs:
               block = next(body for _, body in groups if marker in body)
               names = {s.lower() for s in re.sub('<[^>]+>', ' ', block).split()
                        if re.fullmatch(r'(?:\*\.)?(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}', s)}
-              if not 3 <= len(names) <= 150:
+              if marker not in names or not 3 <= len(names) <= 150:
                   raise ValueError("Unexpected domain list")
               return names
 
@@ -47,14 +50,7 @@ jobs:
           DOMAIN-SUFFIX,oaistatic.com
           DOMAIN-SUFFIX,oaiusercontent.com
           DOMAIN-SUFFIX,oaistatsig.com
-          DOMAIN,api.openai.com
-          DOMAIN,platform.openai.com
-          DOMAIN,cdn.platform.openai.com
           DOMAIN,cdn.openaimerge.com
-          DOMAIN-SUFFIX,auth.openai.com
-          DOMAIN,auth0.openai.com
-          DOMAIN,setup.auth.openai.com
-          DOMAIN,ws.chatgpt.com
           DOMAIN,challenges.cloudflare.com
           DOMAIN-SUFFIX,workos.com
           DOMAIN-SUFFIX,workoscdn.com
@@ -64,9 +60,24 @@ jobs:
           DOMAIN,o207216.ingest.sentry.io
           DOMAIN,o33249.ingest.sentry.io
           """.split()
+
           def matches(name, roots):
               return any(name == root or name.endswith("." + root) for root in roots)
 
+          def suffixes(entries):
+              return {r.split(",")[1] for r in entries if r.startswith("DOMAIN-SUFFIX,")}
+
+          def compact(entries):
+              unique = dict.fromkeys(entries)
+              roots = suffixes(unique)
+              for rule in unique:
+                  kind, name = rule.split(",")
+                  if kind == "DOMAIN" and name in roots:
+                      continue
+                  if not any(name.endswith("." + root) for root in roots):
+                      yield rule
+
+          fixed_suffixes = suffixes(rules)
           for source, roots in [(apple, ["apple.com", "icloud.com"]),
                                 (openai, ["openai.com", "chatgpt.com", "oaistatic.com",
                                           "oaiusercontent.com", "oaistatsig.com", "openaimerge.com"])]:
@@ -74,30 +85,28 @@ jobs:
                   name = host.removeprefix("*.")
                   if matches(name, ["guzzoni.apple.com", "smoot.apple.com"]):
                       continue
-                  wildcard = name != host
-                  if matches(name, [r.split(",")[1] for r in rules if r.startswith("DOMAIN-SUFFIX,")]):
-                      continue
-                  if not wildcard and "DOMAIN," + name in rules:
-                      continue
-                  if not matches(name, roots) or name in ("apple.com", "icloud.com"):
+                  if matches(name, roots) and name not in ("apple.com", "icloud.com"):
+                      rules.append(("DOMAIN-SUFFIX," if name != host else "DOMAIN,") + name)
+                  elif "DOMAIN," + name not in rules and not matches(name, fixed_suffixes):
                       print("Review:", host)
-                      continue
-                  rules.append(("DOMAIN-SUFFIX," if wildcard else "DOMAIN,") + name)
-          Path("AppleIntelligence.yaml").write_text("payload:\n" + "".join("  - " + r + "\n" for r in rules))
-          from datetime import datetime, timezone
-          from hashlib import sha256
+
           siri = Path("SiriAI-base.list").read_text().splitlines()
           if not siri or not all(re.fullmatch(r"DOMAIN(?:-SUFFIX)?,[a-z0-9.-]+", r) for r in siri):
               raise ValueError("Invalid Siri rules")
-          combined = list(dict.fromkeys(siri + rules))
-          if not {"DOMAIN,guzzoni.apple.com", "DOMAIN,apple-relay.apple.com",
-                  "DOMAIN-SUFFIX,chatgpt.com"}.issubset(combined):
+          rules = list(compact(rules))
+          combined = list(compact(siri + rules))
+          core = {"DOMAIN,apple-relay.apple.com", "DOMAIN-SUFFIX,openai.com", "DOMAIN-SUFFIX,chatgpt.com"}
+          siri_core = {"DOMAIN,guzzoni.apple.com", "DOMAIN-SUFFIX,smoot.apple.com", "DOMAIN-SUFFIX,siri.apple.com"}
+          if not core.issubset(rules) or not siri_core.issubset(siri) or not set(siri).issubset(combined):
               raise ValueError("Missing core routes")
-          Path("SiriAI.yaml").write_text("payload:\n" + "".join("  - " + r + "\n" for r in combined))
+          outputs = [("AppleIntelligence.yaml", rules), ("SiriAI.yaml", combined)]
+          for file, items in outputs:
+              Path(file).write_text("payload:\n" + "".join("  - " + r + "\n" for r in items))
+
           month = datetime.now(timezone.utc).strftime("%Y-%m")
           report = [f"# {month} UTC · Apple 与 OpenAI 来源校验", "",
                     "本月最近一次成功检查的域名数量及排序后 SHA-256 摘要。", ""]
-          for label, items in [("Apple", apple), ("OpenAI", openai), ("SiriAI.yaml", combined)]:
+          for label, items in [("Apple", apple), ("OpenAI", openai)] + outputs:
               digest = sha256("\n".join(sorted(items)).encode()).hexdigest()
               report.append(f"- {label} · {len(items)} · `{digest}`")
           Path("source-check.md").write_text("\n".join(report) + "\n")
