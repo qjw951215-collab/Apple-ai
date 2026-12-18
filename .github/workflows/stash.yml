@@ -2,7 +2,7 @@ name: Update Stash
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/stash.yml', 'SiriAI-base.list']
+    paths: ['.github/workflows/stash.yml', 'SiriAI-base.list', '*.stoverride', 'Stash.yaml']
   schedule:
     - cron: '17 20 * * *'
   workflow_dispatch:
@@ -78,14 +78,15 @@ jobs:
                       yield rule
 
           fixed_suffixes = suffixes(rules)
-          for source, roots in [(apple, ["apple.com", "icloud.com"]),
+          # Keep iCloud with the Apple group. Review newly listed iCloud hosts manually.
+          for source, roots in [(apple, ["apple.com"]),
                                 (openai, ["openai.com", "chatgpt.com", "oaistatic.com",
                                           "oaiusercontent.com", "oaistatsig.com", "openaimerge.com"])]:
               for host in sorted(source):
                   name = host.removeprefix("*.")
                   if matches(name, ["guzzoni.apple.com", "smoot.apple.com"]):
                       continue
-                  if matches(name, roots) and name not in ("apple.com", "icloud.com"):
+                  if matches(name, roots) and name != "apple.com":
                       rules.append(("DOMAIN-SUFFIX," if name != host else "DOMAIN,") + name)
                   elif "DOMAIN," + name not in rules and not matches(name, fixed_suffixes):
                       print("Review:", host)
@@ -99,6 +100,22 @@ jobs:
           siri_core = {"DOMAIN,guzzoni.apple.com", "DOMAIN-SUFFIX,smoot.apple.com", "DOMAIN-SUFFIX,siri.apple.com"}
           if not core.issubset(rules) or not siri_core.issubset(siri) or not set(siri).issubset(combined):
               raise ValueError("Missing core routes")
+          # Both overrides and the manual import use the same Apple fallback rules.
+          def routes(path):
+              lines = Path(path).read_text().split("\nrules:\n", 1)[1].splitlines()
+              return [line.strip()[2:] for line in lines if line.strip().startswith("- ")]
+
+          basic = routes("AppleAI.stoverride")
+          unified = routes("SiriAI.stoverride")
+          direct = ["DOMAIN,guzzoni.apple.com,DIRECT", "DOMAIN-SUFFIX,smoot.apple.com,DIRECT"]
+          if basic != routes("Stash.yaml") or basic != direct + ["RULE-SET,AppleAI,AI"] + unified[1:]:
+              raise ValueError("Inconsistent Apple routing in overrides or Stash.yaml")
+          if unified[:1] != ["RULE-SET,SiriAICloud,AI"] or not all(r.endswith(",Apple") for r in unified[1:]):
+              raise ValueError("AI rules must precede Apple service rules")
+          for host in ("apple.com", "icloud.com", "icloud.com.cn", "mzstatic.com", "cdn-apple.com"):
+              if f"DOMAIN-SUFFIX,{host},Apple" not in unified:
+                  raise ValueError(f"Missing Apple route: {host}")
+
           outputs = [("AppleIntelligence.yaml", rules), ("SiriAI.yaml", combined)]
           for file, items in outputs:
               Path(file).write_text("payload:\n" + "".join("  - " + r + "\n" for r in items))

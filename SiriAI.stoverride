@@ -1,5 +1,5 @@
 name: Siri 与 GPT 扩展（统一出口）
-desc: Siri、听写、Apple 搜索、云端 AI 和 ChatGPT 使用 AI 策略组，其他服务沿用原配置
+desc: Siri、Apple 智能与 ChatGPT 走 AI 组，iCloud、商店、音乐及系统更新走 Apple 组
 category: AI 分流
 icon: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/assets/apple-intelligence.png
 rule-providers:
@@ -9,3 +9,24 @@ rule-providers:
     interval: 86400
 rules:
   - RULE-SET,SiriAICloud,AI
+  # 通用 Apple 规则放在 AI 规则集之后，保留 Siri 和云端中继的优先级。
+  - DOMAIN-SUFFIX,apple.com,Apple
+  - DOMAIN-SUFFIX,apple.com.cn,Apple
+  - DOMAIN-SUFFIX,apple.cn,Apple
+  - DOMAIN-SUFFIX,apple-dns.net,Apple
+  - DOMAIN-SUFFIX,aaplimg.com,Apple
+  - DOMAIN-SUFFIX,icloud.com,Apple
+  - DOMAIN-SUFFIX,icloud.com.cn,Apple
+  - DOMAIN-SUFFIX,icloudcdn.com,Apple
+  - DOMAIN-SUFFIX,icloud-content.com,Apple
+  - DOMAIN-SUFFIX,apple-cloudkit.com,Apple
+  - DOMAIN-SUFFIX,apple-livephotoskit.com,Apple
+  - DOMAIN-SUFFIX,apzones.com,Apple
+  - DOMAIN-SUFFIX,me.com,Apple
+  - DOMAIN-SUFFIX,mac.com,Apple
+  - DOMAIN-SUFFIX,mzstatic.com,Apple
+  - DOMAIN-SUFFIX,itunes.com,Apple
+  - DOMAIN-SUFFIX,appstore.com,Apple
+  - DOMAIN-SUFFIX,applemusic.com,Apple
+  - DOMAIN-SUFFIX,cdn-apple.com,Apple
+  - DOMAIN,appldnld.apple.com.edgesuite.net,Apple
