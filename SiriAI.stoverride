@@ -8,6 +8,8 @@ rule-providers:
     url: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.yaml
     interval: 86400
 rules:
+  - DOMAIN,guzzoni.smoot.apple.com,AI
+  - DOMAIN,apple-relay.apple.com,AI
   - RULE-SET,SiriAICloud,AI
   # 通用 Apple 规则放在 AI 规则集之后，保留 Siri 和云端中继的优先级。
   - DOMAIN-SUFFIX,apple.com,Apple
