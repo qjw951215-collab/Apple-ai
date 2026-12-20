@@ -12,10 +12,10 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/nexitally-v2/Nexital
 ## OpenClash 轻量覆写订阅
 
 ```text
-https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/nexitally-v2/Nexitally-Apple-v2.ini
+https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/nexitally-v2/Nexitally-OpenClash-Lite.ini
 ```
 
-从覆写模块订阅入口添加，仅绑定奶昔配置；不作为节点订阅。OpenClash 版本只用 `+rules` 前置分流，不替换节点、策略组或规则整表。主配置应保留 `AI` 和 `Apple` 组。启用前停用旧 Siri AI 覆写，避免重复；更新后若启动异常，停用此模块、恢复原有模块并重启。
+从覆写模块订阅入口添加，仅绑定奶昔配置；不作为节点订阅。旧的 OpenClash 整表 v2 已停用并从本分支移除；请改用上方轻量版地址。OpenClash 版本只用 `+rules` 前置分流，不替换节点、策略组或规则整表。主配置应保留 `AI` 和 `Apple` 组。启用前停用旧 Siri AI 覆写，避免重复；更新后若启动异常，停用此模块、恢复原有模块并重启。
 
 **Stash 整表版：** `AI` 保持可用的代理，`Apple` 跟随 `AI`。`Apple-Download` 可选择直连或走 Apple；`iCloud-Content-Test` 默认走 Apple，仅涵盖一个内容主机。整表替换策略组和分流规则，机场新增组或规则不会自动合入；节点改名时可能需要重新生成覆写。停用覆写即可回退。文件不包含机场订阅凭据或节点配置。
 
