@@ -1,4 +1,4 @@
-name: 奶昔机场整表覆写
+name: 奶昔整表覆写
 desc: 系统更新和 App 下载分流；单个 iCloud 内容域名可选直连测试；保留 Siri 与 ChatGPT。
 category: 奶昔专用
 icon: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/assets/apple-intelligence.png
