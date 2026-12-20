@@ -24,6 +24,16 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.stoverri
 
 已订阅统一出口版的用户可在 **覆写** 页面手动更新一次并重新载入配置。仅刷新远程 AI 规则集无法加载新增的 Apple 规则。从旧版切换时请停用旧覆写，避免规则冲突。
 
+### 奶昔（Nexitally）专用 v2 覆写
+
+以下是独立的奶昔专用覆写，不替换上面的通用链接，也不是节点订阅。只在奶昔配置下启用对应版本，不与旧的 Siri AI 覆写叠加。
+
+- [Stash 订阅链接](https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/nexitally-v2/Nexitally-Apple-v2.stoverride)
+- [OpenClash 订阅链接](https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/nexitally-v2/Nexitally-Apple-v2.ini)
+- [奶昔专用分支与说明](https://github.com/qjw951215-collab/Apple-ai/tree/nexitally-v2#readme)
+
+换机场时先停用奶昔 v2，再使用上面的通用覆写。整表覆写不会自动合入奶昔后续新增的策略组和规则。
+
 ## 检查分流
 
 让覆写优先于主配置中的通用 Apple、地区分流和 `MATCH` 规则。在连接记录中检查实际命中的策略。
