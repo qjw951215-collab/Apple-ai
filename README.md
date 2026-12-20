@@ -22,7 +22,7 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.stoverri
 
 进入 **覆写 → ＋ → 从 URL 添加**，粘贴上方地址，保存并启用。
 
-两个客户端现有的覆写订阅地址保持不变。`guzzoni.smoot.apple.com` 与 `apple-relay.apple.com` 由覆写内置的精确规则优先交给 `AI`，普通 Apple 流量仍走 `Apple`。Stash 可以在 **覆写** 页面手动更新并重新载入配置；OpenClash 更新覆写模块后重启。仅刷新远程 AI 规则集不会加载这两条内置规则。切换到正式版后，请停用本地测试覆写。
+已订阅统一出口版的用户可在 **覆写** 页面手动更新一次并重新载入配置。仅刷新远程 AI 规则集无法加载新增的 Apple 规则。从旧版切换时请停用旧覆写，避免规则冲突。
 
 ## 检查分流
 
