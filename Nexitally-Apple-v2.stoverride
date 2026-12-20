@@ -1,5 +1,7 @@
-name: 奶昔 Apple 整表覆写（本地测试 v2）
+name: 奶昔机场整表覆写
 desc: 系统更新和 App 下载分流；单个 iCloud 内容域名可选直连测试；保留 Siri 与 ChatGPT。
+category: 奶昔专用
+icon: https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/assets/apple-intelligence.png
 proxy-groups: #!replace
   - name: Proxies
     icon: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/icon/qure/color/Proxy.png
@@ -2517,10 +2519,12 @@ proxy-groups: #!replace
       - 🇸🇬 Singapore 12
   - name: Apple
     type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
     proxies:
       - AI
   - name: Apple-Download
     type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/App_Store.png
     proxies:
       - DIRECT
       - Apple
@@ -2977,6 +2981,7 @@ proxy-groups: #!replace
       - 🇸🇬 Singapore 12
   - name: iCloud-Content-Test
     type: select
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/iCloud.png
     proxies:
       - Apple
       - DIRECT
