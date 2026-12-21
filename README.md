@@ -1,18 +1,6 @@
-# OpenClash 与 Stash 分流规则 · Apple Intelligence、Siri 和 ChatGPT
+# Stash 分流规则 · Apple Intelligence、Siri 和 ChatGPT
 
-请按客户端复制对应的覆写链接。保留原有节点订阅，确保主配置中有 `AI` 和 `Apple` 两个策略组（区分大小写），并使用规则模式。
-
-## OpenClash 覆写模块订阅
-
-```text
-https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/openclash/OpenClash.ini
-```
-
-1. 打开 **服务 → OpenClash → 运行状态 → 覆写模块**。
-2. 选择 **添加新模块 → 订阅链接**，粘贴上方地址。请勿填入节点订阅页面。
-3. 保存并启用模块，重启 OpenClash。
-
-适用于支持 `[YAML]` 和 `+rules` 的版本。[查看 OpenClash 详细说明](https://github.com/qjw951215-collab/Apple-ai/tree/openclash#readme)
+请复制下方的 Stash 覆写链接。保留原有节点订阅，确保主配置中有 `AI` 和 `Apple` 两个策略组（区分大小写），并使用规则模式。
 
 ## Stash 覆写订阅
 
@@ -39,7 +27,7 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.stoverri
 
 ## 更新
 
-OpenClash 和 Stash 共用 AI 规则集，每 24 小时刷新一次。[工作流](.github/workflows/stash.yml) 计划每天北京时间 04:17 检查 Apple 和 OpenAI 官方文档，合并允许范围内的新域名，去除后缀已覆盖的规则。工作流将基础规则与 [SiriAI-base.list](SiriAI-base.list) 合并，生成 [SiriAI.yaml](SiriAI.yaml)。抓取或校验失败时保留上一版。
+Stash 的 AI 规则集，每 24 小时刷新一次。[工作流](.github/workflows/stash.yml) 计划每天北京时间 04:17 检查 Apple 和 OpenAI 官方文档，合并允许范围内的新域名，去除后缀已覆盖的规则。工作流将基础规则与 [SiriAI-base.list](SiriAI-base.list) 合并，生成 [SiriAI.yaml](SiriAI.yaml)。抓取或校验失败时保留上一版。
 
 [运行记录](https://github.com/qjw951215-collab/Apple-ai/actions/workflows/stash.yml) · [来源校验](source-check.md)
 
