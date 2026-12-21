@@ -1,5 +1,7 @@
 # Stash 分流规则 · Apple Intelligence、Siri 和 ChatGPT
 
+[项目与订阅总目录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules#项目与订阅总目录) / 单项规则 · Stash · [Shadowrocket 版](https://github.com/qjw951215-collab/Shadowrocket-AI)
+
 请复制下方的 Stash 覆写链接。保留原有节点订阅，确保主配置中有 `AI` 和 `Apple` 两个策略组（区分大小写），并使用规则模式。
 
 ## Stash 覆写订阅
