@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/stash.yml', 'SiriAI-base.list', '*.stoverride', 'Stash.yaml']
   schedule:
-    - cron: '17 20 * * *'
+    - cron: '17 0,4,8,12,16,20 * * *'
   workflow_dispatch:
 permissions:
   contents: write

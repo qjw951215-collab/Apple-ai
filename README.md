@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/qjw951215-collab/Apple-ai/main/SiriAI.stoverri
 
 ## 更新
 
-Stash 的 AI 规则集，每 24 小时刷新一次。[工作流](.github/workflows/stash.yml) 计划每天北京时间 04:17 检查 Apple 和 OpenAI 官方文档，合并允许范围内的新域名，去除后缀已覆盖的规则。工作流将基础规则与 [SiriAI-base.list](SiriAI-base.list) 合并，生成 [SiriAI.yaml](SiriAI.yaml)。抓取或校验失败时保留上一版。
+Stash 的 AI 规则集，每 4 小时计划检查一次。[工作流](.github/workflows/stash.yml) 计划北京时间 00:17、04:17、08:17、12:17、16:17、20:17 检查 Apple 和 OpenAI 官方文档，合并允许范围内的新域名，去除后缀已覆盖的规则。工作流将基础规则与 [SiriAI-base.list](SiriAI-base.list) 合并，生成 [SiriAI.yaml](SiriAI.yaml)。抓取或校验失败时保留上一版。
 
 [运行记录](https://github.com/qjw951215-collab/Apple-ai/actions/workflows/stash.yml) · [来源校验](source-check.md)
 
