@@ -34,7 +34,18 @@ Stash 的 AI 规则集，每 4 小时计划检查一次。[工作流](.github/wo
 [运行记录](https://github.com/qjw951215-collab/Apple-ai/actions/workflows/stash.yml) · [来源校验](source-check.md)
 
 
-## 支持与反馈 / Support
+## 支持项目 / Support this project
+
+如果这个项目为你节省了时间、解决了实际问题，欢迎自愿请维护者喝杯咖啡，支持项目后续工作，包括 Apple Intelligence、Siri 与 ChatGPT 分流规则的维护与兼容性核对。每一份鼓励都能让持续维护多一份动力。
+
+| 支付宝 | 微信支付 |
+| :---: | :---: |
+| <a href="https://raw.githubusercontent.com/qjw951215-collab/Solar-Multi-Model-MCP/main/docs/assets/support/alipay.jpg"><img src="https://raw.githubusercontent.com/qjw951215-collab/Solar-Multi-Model-MCP/main/docs/assets/support/alipay.jpg" alt="支付宝自愿赞赏二维码" width="180"></a> | <a href="https://raw.githubusercontent.com/qjw951215-collab/Solar-Multi-Model-MCP/main/docs/assets/support/wechat.jpg"><img src="https://raw.githubusercontent.com/qjw951215-collab/Solar-Multi-Model-MCP/main/docs/assets/support/wechat.jpg" alt="微信自愿赞赏二维码" width="180"></a> |
+| [查看原图](https://raw.githubusercontent.com/qjw951215-collab/Solar-Multi-Model-MCP/main/docs/assets/support/alipay.jpg) | [查看原图](https://raw.githubusercontent.com/qjw951215-collab/Solar-Multi-Model-MCP/main/docs/assets/support/wechat.jpg) |
+
+**赞赏完全自愿。** 本仓库现有免费功能和使用方式保持不变，是否赞赏不影响下载、订阅或更新，也不承诺额外服务。感谢每一位使用、反馈和支持此项目的朋友！
+
+### 反馈与 Star / Feedback
 
 如果项目对你有帮助，欢迎在仓库右上角点击 ⭐ Star，方便之后找到更新。If this project helps, consider starring it. [反馈问题 / Issues](https://github.com/qjw951215-collab/Apple-ai/issues) 时请不要附上账号、密码或私有订阅地址。
 
