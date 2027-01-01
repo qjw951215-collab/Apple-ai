@@ -1,4 +1,4 @@
-# 2026-12 UTC · Apple 与 OpenAI 来源校验
+# 2027-01 UTC · Apple 与 OpenAI 来源校验
 
 本月最近一次成功检查的域名数量及排序后 SHA-256 摘要。
 
